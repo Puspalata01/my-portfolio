@@ -1,0 +1,133 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Music, Volume2, VolumeX } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import { subscribeAudioState, toggleMusic, toggleSfx } from '../utils/sound';
+
+const NAV_ITEMS = [
+  { label: 'Home', href: '#hero' },
+  { label: 'Process', href: '#process' },
+  { label: 'Work', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Credentials', href: '#credentials' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export default function Navbar({ onNavigate }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [audio, setAudio] = useState({ sfxEnabled: true, musicEnabled: false });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const unsub = subscribeAudioState(setAudio);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      unsub();
+    };
+  }, []);
+
+  const handleClick = (e, href) => {
+    e.preventDefault();
+    onNavigate?.(href);
+  };
+
+  return (
+    <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-8 pointer-events-none">
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+        {/* Monogram stamp */}
+        <a
+          href="#hero"
+          onClick={(e) => handleClick(e, '#hero')}
+          data-cursor="HOME()"
+          className={`pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full border transition-all duration-300 ${
+            scrolled
+              ? 'bg-white/90 backdrop-blur-md border-black/10 shadow-tactile'
+              : 'bg-white/75 backdrop-blur-sm border-black/10'
+          }`}
+        >
+          <span className="w-2 h-2 rounded-full bg-[#ec4899] animate-pulse" />
+          <span className="font-mono text-xs font-bold tracking-wider uppercase text-[#0d0d0d]">
+            {PROFILE.initials}.DEV
+          </span>
+        </a>
+
+        {/* Tactile floating nav pill */}
+        <nav
+          className={`pointer-events-auto hidden md:flex items-center gap-1 p-1.5 rounded-full border transition-all duration-300 ${
+            scrolled
+              ? 'bg-white/90 backdrop-blur-md border-black/12 shadow-tactile'
+              : 'bg-white/70 backdrop-blur-sm border-black/10'
+          }`}
+          aria-label="Primary navigation"
+        >
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleClick(e, item.href)}
+              data-cursor={`GOTO_${item.label.toUpperCase()}()`}
+              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0d0d0d]/75 hover:text-[#0d0d0d] hover:bg-[#fce7f3] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Audio controls + Quick contact pill */}
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleMusic}
+            data-sfx="custom"
+            data-cursor={audio.musicEnabled ? 'MUSIC_OFF()' : 'MUSIC_ON()'}
+            aria-label={audio.musicEnabled ? 'Pause ambient music' : 'Play ambient music'}
+            title={audio.musicEnabled ? 'Pause ambient music' : 'Play calm lo-fi ambient music'}
+            className={`relative w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
+              audio.musicEnabled
+                ? 'bg-[#fce7f3] border-[#ec4899]/50 text-[#ec4899] shadow-tactile'
+                : scrolled
+                ? 'bg-white/90 backdrop-blur-md border-black/10 text-black/60 hover:text-[#ec4899] shadow-tactile'
+                : 'bg-white/75 backdrop-blur-sm border-black/10 text-black/60 hover:text-[#ec4899]'
+            }`}
+          >
+            <Music className="w-3.5 h-3.5" />
+            {audio.musicEnabled && (
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#ec4899] animate-pulse" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleSfx}
+            data-sfx="custom"
+            data-cursor={audio.sfxEnabled ? 'SFX_MUTE()' : 'SFX_ON()'}
+            aria-label={audio.sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+            title={audio.sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
+              audio.sfxEnabled
+                ? scrolled
+                  ? 'bg-white/90 backdrop-blur-md border-black/10 text-[#0d0d0d] hover:text-[#ec4899] shadow-tactile'
+                  : 'bg-white/75 backdrop-blur-sm border-black/10 text-[#0d0d0d] hover:text-[#ec4899]'
+                : 'bg-black/[0.04] border-black/10 text-black/40 hover:text-[#0d0d0d]'
+            }`}
+          >
+            {audio.sfxEnabled ? (
+              <Volume2 className="w-3.5 h-3.5" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5" />
+            )}
+          </button>
+
+          <a
+            href={`mailto:${PROFILE.email}`}
+            data-cursor="MAIL_ME()"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0d0d] text-white text-xs font-semibold hover:bg-[#ec4899] transition-colors shadow-tactile"
+          >
+            <span>Hire Me</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
