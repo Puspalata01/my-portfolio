@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onNavigate }) {
+export default function Navbar({ activePage = 'home', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [audio, setAudio] = useState({ sfxEnabled: true, musicEnabled: false });
 
@@ -60,17 +60,24 @@ export default function Navbar({ onNavigate }) {
           }`}
           aria-label="Primary navigation"
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleClick(e, item.href)}
-              data-cursor={`Go to ${item.label}`}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0d0d0d]/75 hover:text-[#0d0d0d] hover:bg-[#fce7f3] transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.href === '#contact' && activePage === 'contact';
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleClick(e, item.href)}
+                data-cursor={`Go to ${item.label}`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                  isActive
+                    ? 'bg-[#0d0d0d] text-white'
+                    : 'text-[#0d0d0d]/75 hover:text-[#0d0d0d] hover:bg-[#fce7f3]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Audio controls + Quick contact pill */}
@@ -119,8 +126,9 @@ export default function Navbar({ onNavigate }) {
           </button>
 
           <a
-            href={`mailto:${PROFILE.email}`}
-            data-cursor="Send email"
+            href="#contact"
+            onClick={(e) => handleClick(e, '#contact')}
+            data-cursor="Contact page"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0d0d] text-white text-xs font-semibold hover:bg-[#ec4899] transition-colors shadow-tactile"
           >
             <span>Hire Me</span>

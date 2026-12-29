@@ -83,7 +83,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
   return (
     <footer
-      id="contact"
+      id="footer"
       ref={footerRef}
       className="relative z-20 torn-top-edge bg-graph-paper border-t border-black/10 pt-14 pb-10 overflow-hidden"
     >
@@ -123,13 +123,13 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             >
               Skills
             </button>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              data-cursor="Send email"
+            <button
+              onClick={() => onNavigate?.('#contact')}
+              data-cursor="Contact page"
               className="hover:text-[#ec4899] transition-colors"
             >
               Contact
-            </a>
+            </button>
           </div>
         </div>
 
