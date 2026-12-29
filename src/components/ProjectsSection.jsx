@@ -59,7 +59,7 @@ export default function ProjectsSection() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-8"
+      className="relative z-10 py-20 sm:py-24 lg:py-32 px-4 sm:px-8 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto">
         {/* Layered Section Header Sheet */}
@@ -103,7 +103,7 @@ export default function ProjectsSection() {
               style={{
                 transform: `rotate(${idx === 0 ? -1.4 : idx === 1 ? 1.1 : -0.9}deg)`,
               }}
-              className="project-folder-card group relative cursor-pointer transition-all duration-300 hover:!rotate-0 hover:-translate-y-3"
+              className="project-folder-card group relative cursor-pointer transition-all duration-300 sm:hover:!rotate-0 hover:-translate-y-2 sm:hover:-translate-y-3"
             >
               {/* Back Folder Layer + Index Tab */}
               <div
@@ -179,7 +179,7 @@ export default function ProjectsSection() {
                   </p>
 
                   {/* Mini Metric Chips */}
-                  <div className="grid grid-cols-3 gap-2 mb-4">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
                     {project.metrics.map((m) => (
                       <div
                         key={m.label}
@@ -375,7 +375,7 @@ export default function ProjectsSection() {
                       ))}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                       {selectedProject.metrics.map((m) => (
                         <div
                           key={m.label}

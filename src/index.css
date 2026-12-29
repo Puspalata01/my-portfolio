@@ -7,16 +7,16 @@
     background-color: #ffffff;
     color: #0d0d0d;
     scroll-behavior: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: #ffffff;
   }
 
-  @media (any-pointer: fine) {
+  @media (pointer: fine) and (hover: hover) and (min-width: 1024px) {
     body.custom-cursor-active,
     body.custom-cursor-active * {
       cursor: none !important;

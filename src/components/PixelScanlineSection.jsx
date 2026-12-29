@@ -301,10 +301,10 @@ export default function PixelScanlineSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative w-full h-screen min-h-[640px] bg-white border-y border-black/10 overflow-hidden flex flex-col justify-between z-20"
+      className="relative w-full h-screen min-h-[580px] sm:min-h-[640px] bg-white border-y border-black/10 overflow-hidden flex flex-col justify-between z-20"
     >
       {/* Top editorial micro bar matching Video 2 (positioned cleanly below floating navbar) */}
-      <div className="w-full border-b border-black/10 px-6 sm:px-10 pt-[72px] pb-3 flex items-center justify-between bg-white/90">
+      <div className="w-full border-b border-black/10 px-4 sm:px-10 pt-[68px] sm:pt-[72px] pb-2.5 sm:pb-3 flex items-center justify-between gap-2 bg-white/90">
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#ec4899]" />
           <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-black/60">
@@ -326,22 +326,22 @@ export default function PixelScanlineSection() {
       )}
 
       {/* Main 3-Column Brutalist Editorial Stage */}
-      <div className="relative flex-1 max-w-7xl w-full mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+      <div className="relative flex-1 max-w-7xl w-full mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6">
 
         {/* LEFT COLUMN: Numbered bold title */}
         <div className="lg:col-span-4 flex flex-col justify-center order-2 lg:order-1">
-          <span className="font-mono text-xs font-bold text-black/40 mb-3 tracking-widest">
+          <span className="font-mono text-xs font-bold text-black/40 mb-1.5 sm:mb-3 tracking-widest">
             {current.id}
           </span>
           <h2
             key={current.id}
-            className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.03em] leading-[1.06] text-[#0d0d0d] transition-all duration-300"
+            className="font-sans text-2xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.03em] leading-[1.06] text-[#0d0d0d] transition-all duration-300"
           >
             {current.title}
           </h2>
 
           {/* Mini vertical step indicator */}
-          <div className="mt-7 flex items-center gap-2">
+          <div className="mt-4 sm:mt-7 flex items-center gap-2">
             {PIXEL_CHAPTERS.map((ch, idx) => (
               <div
                 key={ch.id}
@@ -355,7 +355,7 @@ export default function PixelScanlineSection() {
 
         {/* CENTER COLUMN: Fine Graph-Paper Square Frame + Pixel Scanline Canvas */}
         <div className="lg:col-span-4 flex items-center justify-center order-1 lg:order-2">
-          <div className="relative w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] lg:w-[356px] lg:h-[356px] bg-pixel-grid border border-black/10 flex items-center justify-center shadow-[0_24px_50px_-28px_rgba(0,0,0,0.22)]">
+          <div className="relative w-[195px] h-[195px] sm:w-[270px] sm:h-[270px] lg:w-[356px] lg:h-[356px] bg-pixel-grid border border-black/10 flex items-center justify-center shadow-[0_24px_50px_-28px_rgba(0,0,0,0.22)]">
             {/* Corner registration crosshairs */}
             <span className="absolute -top-2 -left-2 font-mono text-[11px] text-black/30">+</span>
             <span className="absolute -top-2 -right-2 font-mono text-[11px] text-black/30">+</span>

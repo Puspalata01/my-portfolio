@@ -46,7 +46,7 @@ export default function CredentialsSection() {
     <section
       id="credentials"
       ref={sectionRef}
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-8"
+      className="relative z-10 py-20 sm:py-24 lg:py-32 px-4 sm:px-8 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto space-y-14">
         {/* Header */}

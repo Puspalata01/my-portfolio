@@ -46,24 +46,27 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
         }
       );
 
-      // Make every desk item genuinely draggable inside the collage area!
-      Draggable.create('.desk-draggable', {
-        bounds: deskRef.current,
-        onPress() {
-          playGrab();
-          gsap.to(this.target, {
-            scale: 1.04,
-            zIndex: 50,
-            duration: 0.16,
-          });
-        },
-        onRelease() {
-          playDrop();
-          gsap.to(this.target, {
-            scale: 1,
-            duration: 0.22,
-          });
-        },
+      // Make desk items genuinely draggable on tablet/desktop only so phone scrolling never gets hijacked!
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 640px)', () => {
+        Draggable.create('.desk-draggable', {
+          bounds: deskRef.current,
+          onPress() {
+            playGrab();
+            gsap.to(this.target, {
+              scale: 1.04,
+              zIndex: 50,
+              duration: 0.16,
+            });
+          },
+          onRelease() {
+            playDrop();
+            gsap.to(this.target, {
+              scale: 1,
+              duration: 0.22,
+            });
+          },
+        });
       });
     }, footerRef);
 
@@ -223,15 +226,15 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             </p>
           </div>
 
-          {/* RIGHT COLUMN: Interactive Draggable Tactile Desk Collage */}
+          {/* RIGHT COLUMN: Interactive Draggable Tactile Desk Collage (clean 2-col grid on phones, draggable collage on sm+/lg+) */}
           <div
             ref={deskRef}
-            className="lg:col-span-7 relative min-h-[470px] sm:min-h-[500px] w-full"
+            className="lg:col-span-7 relative grid grid-cols-2 gap-3.5 items-start sm:block sm:min-h-[500px] w-full"
           >
             {/* 1. macOS mini hello.js window */}
             <div
               data-cursor="Drag me"
-              className="desk-draggable absolute top-0 left-[12%] sm:left-[22%] w-[210px] sm:w-[235px] bg-white rounded-xl border border-black/15 shadow-tactile cursor-grab active:cursor-grabbing -rotate-1 z-10 overflow-hidden"
+              className="desk-draggable col-span-1 sm:absolute sm:top-0 sm:left-[22%] w-full sm:w-[235px] bg-white rounded-xl border border-black/15 shadow-tactile sm:cursor-grab sm:active:cursor-grabbing sm:-rotate-1 z-10 overflow-hidden"
             >
               <div className="flex items-center justify-between px-3 py-1.5 bg-[#f7f7f7] border-b border-black/10">
                 <div className="flex items-center gap-1">
@@ -250,7 +253,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             {/* 2. Pink Retro Terminal Card (recent highlights) */}
             <div
               data-cursor="Drag me"
-              className="desk-draggable absolute top-[82px] left-0 sm:left-[4%] w-[235px] sm:w-[265px] bg-[#ffd1ea] rounded-xl border border-[#ec4899]/45 shadow-tactile cursor-grab active:cursor-grabbing rotate-[-2deg] z-20 overflow-hidden"
+              className="desk-draggable col-span-2 sm:col-span-1 order-3 sm:order-none sm:absolute sm:top-[82px] sm:left-[4%] w-full sm:w-[265px] bg-[#ffd1ea] rounded-xl border border-[#ec4899]/45 shadow-tactile sm:cursor-grab sm:active:cursor-grabbing sm:rotate-[-2deg] z-20 overflow-hidden"
             >
               <div className="flex items-center justify-between px-3 py-1.5 bg-[#fbcfe8] border-b border-[#ec4899]/25">
                 <span className="font-mono text-[10px] font-bold text-[#9d174d]">
@@ -309,7 +312,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             {/* 4. Cutout Sticker Portrait Badge with Lime Tape + "that's me!" */}
             <div
               data-cursor="Drag me"
-              className="desk-draggable absolute top-[155px] right-[12%] sm:right-[19%] w-[155px] sm:w-[178px] cursor-grab active:cursor-grabbing rotate-[-3deg] z-30"
+              className="desk-draggable col-span-1 row-span-2 sm:row-span-1 order-2 sm:order-none sm:absolute sm:top-[155px] sm:right-[19%] w-full sm:w-[178px] sm:cursor-grab sm:active:cursor-grabbing sm:rotate-[-3deg] z-30"
             >
               <div className="washi-tape mx-auto -mb-2.5 w-14 h-5 bg-[#c8f04a]/90 rotate-[-4deg] relative z-20" />
               <div className="sticker-cutout rounded-2xl overflow-hidden bg-white p-1.5 border border-black/10">
@@ -329,7 +332,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             {/* 5. Yellow Sticky Note: "open to new projects!" */}
             <div
               data-cursor="Drag me"
-              className="desk-draggable absolute bottom-[52px] right-0 w-[142px] sm:w-[155px] bg-[#fff37a] border border-black/10 rounded-sm p-4 shadow-sticky cursor-grab active:cursor-grabbing rotate-[3deg] z-20"
+              className="desk-draggable col-span-1 order-1 sm:order-none sm:absolute sm:bottom-[52px] sm:right-0 w-full sm:w-[155px] bg-[#fff37a] border border-black/10 rounded-sm p-3.5 sm:p-4 shadow-sticky sm:cursor-grab sm:active:cursor-grabbing sm:rotate-[3deg] z-20"
             >
               <p className="font-mono text-xs font-extrabold text-[#0d0d0d] leading-snug">
                 open to new
@@ -338,7 +341,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
                 <br />
                 internships!
               </p>
-              <div className="mt-4 flex justify-end text-[#ea580c]">
+              <div className="mt-3 sm:mt-4 flex justify-end text-[#ea580c]">
                 <Sparkles className="w-5 h-5" />
               </div>
             </div>
@@ -346,7 +349,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             {/* 6. Mini Retro Monitor Widget with pink sticker */}
             <div
               data-cursor="Drag me"
-              className="desk-draggable absolute bottom-[22px] left-[2%] sm:left-[12%] w-[180px] sm:w-[205px] cursor-grab active:cursor-grabbing z-20"
+              className="desk-draggable col-span-2 order-4 sm:order-none sm:absolute sm:bottom-[22px] sm:left-[12%] w-full sm:w-[205px] sm:cursor-grab sm:active:cursor-grabbing z-20"
             >
               <div className="bg-[#f4f4f5] rounded-2xl p-2.5 border-2 border-[#0d0d0d] shadow-tactile-lg">
                 <div className="bg-white rounded-lg border border-black/15 p-3">
@@ -373,7 +376,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             </div>
 
             {/* Handwritten note bottom right matching Reference Image 1 */}
-            <span className="absolute bottom-0 right-[8%] font-hand text-xl text-[#2543f5] -rotate-2 select-none">
+            <span className="hidden sm:block absolute bottom-0 right-[8%] font-hand text-xl text-[#2543f5] -rotate-2 select-none">
               go on, drag things around!
             </span>
           </div>

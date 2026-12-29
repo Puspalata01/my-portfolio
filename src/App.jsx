@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import LocomotiveScroll from 'locomotive-scroll';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -48,21 +47,22 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (activePage !== 'home') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
-    // 1. Initialize Lenis for silky-smooth inertia scrolling synced to GSAP ScrollTrigger
+    // Initialize one clean Lenis smooth-scroll instance across BOTH Home & Contact pages
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.35,
+      autoResize: true,
     });
     lenisRef.current = lenis;
 
-    lenis.on('scroll', ScrollTrigger.update);
+    // Reset smoothly to top when changing pages
+    lenis.scrollTo(0, { immediate: true });
+
+    const onScroll = () => ScrollTrigger.update();
+    lenis.on('scroll', onScroll);
 
     const raf = (time) => {
       lenis.raf(time * 1000);
@@ -70,45 +70,37 @@ export default function App() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    // 2. Initialize Locomotive Scroll (v5 powers data-scroll / data-scroll-speed parallax attributes)
-    let loco = null;
-    try {
-      loco = new LocomotiveScroll({
-        autoStart: false, // Lenis drives RAF cleanly above so there's zero double-scroll conflict
-        lenisOptions: {
-          wrapper: window,
-          content: document.documentElement,
-        },
-      });
-    } catch {
-      // Safe fallback if Locomotive initializes in headless/strict environment
-    }
+    // Keep ScrollTrigger & Lenis synced when images/fonts finish loading or viewport resizes
+    const ro = new ResizeObserver(() => {
+      lenis.resize();
+      if (activePage === 'home') {
+        ScrollTrigger.refresh();
+      }
+    });
+    ro.observe(document.body);
 
-    // Refresh ScrollTrigger after fonts & images paint, and jump to pending section if returning from Contact page
     const refreshTimer = setTimeout(() => {
-      ScrollTrigger.refresh();
-      if (pendingScrollRef.current) {
-        const target = pendingScrollRef.current;
-        pendingScrollRef.current = null;
-        const el = document.querySelector(target);
-        if (el) {
-          lenis.scrollTo(el, { offset: 0, duration: 1.0 });
+      lenis.resize();
+      if (activePage === 'home') {
+        ScrollTrigger.refresh();
+        if (pendingScrollRef.current) {
+          const target = pendingScrollRef.current;
+          pendingScrollRef.current = null;
+          const el = document.querySelector(target);
+          if (el) {
+            lenis.scrollTo(el, { offset: 0, duration: 1.0 });
+          }
         }
       }
-    }, 180);
+    }, 200);
 
     return () => {
       clearTimeout(refreshTimer);
+      ro.disconnect();
+      lenis.off('scroll', onScroll);
       lenisRef.current = null;
       gsap.ticker.remove(raf);
       lenis.destroy();
-      if (loco && typeof loco.destroy === 'function') {
-        try {
-          loco.destroy();
-        } catch {
-          // ignore
-        }
-      }
     };
   }, [activePage]);
 

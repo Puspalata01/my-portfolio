@@ -21,18 +21,24 @@ export default function CustomCursor() {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const [glyph, setGlyph] = useState('</>');
 
-  // Step 1: Detect pointer device (check both any-pointer and pointer for hybrid/touch Windows laptops)
+  // Step 1: Enable custom cursor ONLY on desktop devices with a fine mouse pointer (never on phones or tablets)
   useEffect(() => {
-    const mq = window.matchMedia('(any-pointer: fine)');
-    if (mq.matches) {
-      setEnabled(true);
-    }
-    const onFirstMouse = () => {
-      setEnabled(true);
-      window.removeEventListener('mousemove', onFirstMouse);
+    const mq = window.matchMedia('(pointer: fine) and (hover: hover) and (min-width: 1024px)');
+    const sync = () => {
+      const allowed = mq.matches;
+      setEnabled(allowed);
+      if (!allowed) {
+        setVisible(false);
+        document.body.classList.remove('custom-cursor-active');
+      }
     };
-    window.addEventListener('mousemove', onFirstMouse, { passive: true });
-    return () => window.removeEventListener('mousemove', onFirstMouse);
+    sync();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
   }, []);
 
   // Step 2: Once DOM refs are mounted (`enabled === true`), bind GSAP quickTo and events

@@ -7,6 +7,7 @@ import {
   Copy,
   Github,
   Linkedin,
+  Loader2,
   Mail,
   MapPin,
   Send,
@@ -255,10 +256,12 @@ function DriftingPetalsCanvas() {
 export default function ContactPage({ onBack }) {
   const pageRef = useRef(null);
   const glassCardRef = useRef(null);
+  const formStartedAtRef = useRef(Date.now());
   const [copied, setCopied] = useState(false);
   const [topic, setTopic] = useState(TOPICS[0]);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -351,32 +354,71 @@ export default function ContactPage({ onBack }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return; // Prevent duplicate submissions while sending
+
     const trimmedName = form.name.trim();
     const trimmedEmail = form.email.trim();
     const trimmedMsg = form.message.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    if (!trimmedName || !trimmedEmail || !trimmedMsg) {
-      setError('Please fill in your name, email, and a short message.');
+    if (trimmedName.length < 2) {
+      setError('Please enter your name (at least 2 characters).');
+      return;
+    }
+
+    if (!emailPattern.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    if (trimmedMsg.length < 5) {
+      setError('Please write a short message (at least 5 characters).');
       return;
     }
 
     setError('');
-    playChime();
-    setSent(true);
+    setSubmitting(true);
 
-    const subject = encodeURIComponent(`${topic} — from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Hi Puspalata,\n\n${trimmedMsg}\n\n— ${trimmedName}\nReply to: ${trimmedEmail}`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          topic,
+          message: trimmedMsg,
+          website: form.website, // honeypot field
+          formStartedAt: formStartedAtRef.current,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setError(
+          data?.error || 'Could not send your message right now. Please try again.'
+        );
+        return;
+      }
+
+      playChime();
+      setSent(true);
+    } catch {
+      setError(
+        'Network error while sending your message. Please check your connection and try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <main
       ref={pageRef}
-      className="relative min-h-screen lg:h-screen w-full pt-[76px] sm:pt-[84px] pb-5 px-4 sm:px-8 overflow-x-clip lg:overflow-hidden flex flex-col justify-center"
+      className="relative min-h-screen lg:h-screen w-full pt-[76px] sm:pt-[84px] pb-8 lg:pb-5 px-4 sm:px-8 overflow-x-clip lg:overflow-hidden flex flex-col justify-center"
       style={{ backgroundColor: '#f8f2ee' }}
     >
       {/* Ambient background: soft aurora orbs + interactive halftone dot wave + sparse petals */}
@@ -391,25 +433,26 @@ export default function ContactPage({ onBack }) {
       <HalftoneWaveBg />
       <DriftingPetalsCanvas />
 
-      {/* TRUE transparent coral-terracotta lilies — ZERO background box in any browser! */}
+      {/* TRUE transparent coral-terracotta lilies — subtle opacity on mobile/tablet, crisp full on desktop */}
       <div
         aria-hidden="true"
-        className="contact-lily-left pointer-events-none select-none fixed -bottom-12 -left-16 sm:-left-10 w-[220px] sm:w-[320px] lg:w-[390px] z-[2]"
+        className="contact-lily-left pointer-events-none select-none fixed -bottom-12 -left-16 sm:-left-10 w-[160px] sm:w-[270px] lg:w-[390px] z-[2]"
       >
         <img
           src={lilyCoral}
           alt=""
-          className="w-full h-auto opacity-[0.82]"
+          className="w-full h-auto opacity-[0.42] sm:opacity-[0.6] lg:opacity-[0.82]"
         />
       </div>
       <div
         aria-hidden="true"
-        className="contact-lily-right pointer-events-none select-none fixed -top-10 -right-16 sm:-right-10 w-[200px] sm:w-[290px] lg:w-[350px] z-[2]"
+        className="contact-lily-right pointer-events-none select-none fixed -top-10 -right-16 sm:-right-10 lg:-top-6 lg:-right-12 w-[150px] sm:w-[240px] lg:w-[370px] z-[2] lg:z-30"
       >
         <img
           src={lilyCoral}
           alt=""
-          className="w-full h-auto opacity-[0.72] -scale-x-100 rotate-[18deg]"
+          className="w-full h-auto opacity-[0.42] sm:opacity-[0.6] lg:opacity-100 -scale-x-100 rotate-[18deg]"
+          style={{ filter: 'drop-shadow(0 8px 16px rgba(175, 65, 38, 0.16))' }}
         />
       </div>
 
@@ -417,45 +460,27 @@ export default function ContactPage({ onBack }) {
 
       <div className="relative z-10 max-w-6xl w-full mx-auto">
         {/* Compact single-row Header so the entire Contact page fits cleanly on 1 screen */}
-        <div className="contact-page-in mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={onBack}
-              data-cursor="Back to home"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/85 text-xs font-semibold text-black/70 hover:text-[#c94d2c] hover:bg-white/85 transition-all shadow-sm"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to portfolio</span>
-            </button>
+        <div className="contact-page-in mb-4 flex flex-wrap items-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={onBack}
+            data-cursor="Back to home"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/85 text-xs font-semibold text-black/70 hover:text-[#c94d2c] hover:bg-white/85 transition-all shadow-sm"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to portfolio</span>
+          </button>
 
-            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0d0d0d] leading-none">
-              Let&apos;s{' '}
-              <span className="font-serif italic font-normal text-[#c94d2c]">
-                talk
-              </span>
-            </h1>
-          </div>
-
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/85 font-mono text-[11px] font-semibold text-[#166534] shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-            Open to work
-          </span>
+          <h1 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0d0d0d] leading-none">
+            Let&apos;s{' '}
+            <span className="font-serif italic font-normal text-[#c94d2c]">
+              talk
+            </span>
+          </h1>
         </div>
 
         {/* Enhanced Frosted Glass Outer Frame */}
         <div className="contact-page-in relative rounded-[30px] p-2 sm:p-2.5 bg-white/25 backdrop-blur-xl border border-white/75 shadow-[0_30px_76px_-24px_rgba(140,48,26,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)]">
-          {/* Top-right corner L-bracket butterfly (exact cursor spot below "Open to work") */}
-          <div className="hidden md:block absolute -top-[72px] -right-[36px] z-40">
-            <InteractiveButterfly
-              size={142}
-              facing="left"
-              restingAngle={8}
-              startOffsetSec={3.1}
-              flyDirection={{ x: 250, y: -270 }}
-            />
-          </div>
-
           {/* Static terracotta corner brackets + delicate rose diamonds */}
           <span
             aria-hidden="true"
@@ -581,7 +606,7 @@ export default function ContactPage({ onBack }) {
                           <a
                             href={`mailto:${PROFILE.email}`}
                             data-cursor="Send email"
-                            className="text-[11px] font-semibold text-[#0d0d0d] hover:text-[#c94d2c] whitespace-nowrap block truncate"
+                            className="text-[11px] font-semibold text-[#0d0d0d] hover:text-[#c94d2c] break-all sm:break-normal sm:whitespace-nowrap block sm:truncate"
                           >
                             {PROFILE.email}
                           </a>
@@ -671,25 +696,20 @@ export default function ContactPage({ onBack }) {
                       <Check className="w-6 h-6" />
                     </div>
                     <h3 className="font-sans text-2xl font-extrabold text-[#0d0d0d]">
-                      Message ready to send
+                      Message sent!
                     </h3>
                     <p className="mt-2 text-sm text-black/65 max-w-sm leading-relaxed">
-                      Your email app should open with your message filled in.
-                      If it didn&apos;t open, you can email me directly at{' '}
-                      <a
-                        href={`mailto:${PROFILE.email}`}
-                        className="font-semibold text-[#c94d2c] underline underline-offset-2"
-                      >
-                        {PROFILE.email}
-                      </a>
-                      .
+                      Thanks for reaching out! Your message has been delivered
+                      straight to my inbox, and I&apos;ll reply to your email soon.
                     </p>
                     <button
                       type="button"
                       onClick={() => {
                         playClick();
                         setSent(false);
-                        setForm({ name: '', email: '', message: '' });
+                        setError('');
+                        formStartedAtRef.current = Date.now();
+                        setForm({ name: '', email: '', message: '', website: '' });
                       }}
                       data-cursor="New message"
                       className="mt-5 px-5 py-2.5 rounded-full bg-[#0d0d0d] text-white text-xs font-bold hover:bg-[#c94d2c] transition-colors"
@@ -699,6 +719,23 @@ export default function ContactPage({ onBack }) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-3.5 lg:space-y-4" noValidate>
+                    {/* Hidden spam honeypot field — humans never see or fill this */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] w-px h-px overflow-hidden"
+                    >
+                      <label>
+                        Website
+                        <input
+                          type="text"
+                          name="website"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={form.website}
+                          onChange={(e) => setForm({ ...form, website: e.target.value })}
+                        />
+                      </label>
+                    </div>
                     <div>
                       <h3 className="relative inline-block font-sans text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#0d0d0d]">
                         Send me a message
@@ -753,9 +790,11 @@ export default function ContactPage({ onBack }) {
                         <input
                           type="text"
                           value={form.name}
+                          disabled={submitting}
+                          maxLength={100}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
                           placeholder="Enter your name"
-                          className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all"
+                          className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all disabled:opacity-60"
                         />
                       </label>
 
@@ -777,9 +816,11 @@ export default function ContactPage({ onBack }) {
                           <input
                             type="email"
                             value={form.email}
+                            disabled={submitting}
+                            maxLength={254}
                             onChange={(e) => setForm({ ...form, email: e.target.value })}
                             placeholder="you@example.com"
-                            className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all"
+                            className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all disabled:opacity-60"
                           />
                         </label>
                       </div>
@@ -792,9 +833,11 @@ export default function ContactPage({ onBack }) {
                       <textarea
                         rows={4}
                         value={form.message}
+                        disabled={submitting}
+                        maxLength={4000}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         placeholder="Write your message here..."
-                        className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all resize-none"
+                        className="w-full rounded-xl bg-white/64 backdrop-blur-md border border-white/90 px-4 py-2.5 text-sm text-[#0d0d0d] placeholder:text-black/35 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)] focus:outline-none focus:bg-white/90 focus:border-[#c94d2c] focus:ring-2 focus:ring-[#c94d2c]/15 transition-all resize-none disabled:opacity-60"
                       />
                     </label>
 
@@ -818,12 +861,23 @@ export default function ContactPage({ onBack }) {
                         </div>
                         <button
                           type="submit"
+                          disabled={submitting}
+                          aria-busy={submitting}
                           data-sfx="custom"
-                          data-cursor="Send message"
-                          className="relative inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0d0d0d] text-white text-sm font-bold shadow-[0_14px_26px_-10px_rgba(13,13,13,0.45)] hover:bg-[#c94d2c] hover:-translate-y-0.5 transition-all"
+                          data-cursor={submitting ? 'Sending...' : 'Send message'}
+                          className="relative inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#0d0d0d] text-white text-sm font-bold shadow-[0_14px_26px_-10px_rgba(13,13,13,0.45)] hover:bg-[#c94d2c] hover:-translate-y-0.5 transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:bg-[#0d0d0d] disabled:hover:translate-y-0"
                         >
-                          <span>Send message</span>
-                          <Send className="w-4 h-4" />
+                          {submitting ? (
+                            <>
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                              <span>Sending...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>Send message</span>
+                              <Send className="w-4 h-4" />
+                            </>
+                          )}
                         </button>
                       </div>
 

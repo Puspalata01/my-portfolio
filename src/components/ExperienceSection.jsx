@@ -51,28 +51,31 @@ export default function ExperienceSection() {
         }
       );
 
-      // Make sticky notes genuinely draggable inside the toolbox board!
-      Draggable.create('.skill-sticky', {
-        bounds: notesBoardRef.current,
-        inertia: false,
-        onPress() {
-          playGrab();
-          gsap.to(this.target, {
-            scale: 1.05,
-            zIndex: 40,
-            boxShadow: '0 24px 36px -12px rgba(0,0,0,0.26)',
-            duration: 0.18,
-          });
-        },
-        onRelease() {
-          playDrop();
-          gsap.to(this.target, {
-            scale: 1,
-            zIndex: 10,
-            boxShadow: '0 14px 20px -10px rgba(15,23,42,0.22)',
-            duration: 0.25,
-          });
-        },
+      // Make sticky notes draggable on tablet/desktop only so mobile touch scrolling stays effortless!
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 768px)', () => {
+        Draggable.create('.skill-sticky', {
+          bounds: notesBoardRef.current,
+          inertia: false,
+          onPress() {
+            playGrab();
+            gsap.to(this.target, {
+              scale: 1.05,
+              zIndex: 40,
+              boxShadow: '0 24px 36px -12px rgba(0,0,0,0.26)',
+              duration: 0.18,
+            });
+          },
+          onRelease() {
+            playDrop();
+            gsap.to(this.target, {
+              scale: 1,
+              zIndex: 10,
+              boxShadow: '0 14px 20px -10px rgba(15,23,42,0.22)',
+              duration: 0.25,
+            });
+          },
+        });
       });
     }, sectionRef);
 
@@ -186,7 +189,7 @@ export default function ExperienceSection() {
                 What I <span className="font-serif italic font-normal text-[#ec4899]">work with</span>
               </h3>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/10 font-mono text-[11px] font-semibold text-black/60 shadow-sm">
+            <div className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/10 font-mono text-[11px] font-semibold text-black/60 shadow-sm">
               <GripHorizontal className="w-4 h-4 text-[#ec4899]" />
               <span>Drag the notes around!</span>
             </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Music, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Menu, Music, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { subscribeAudioState, toggleMusic, toggleSfx } from '../utils/sound';
 
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 
 export default function Navbar({ activePage = 'home', onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [audio, setAudio] = useState({ sfxEnabled: true, musicEnabled: false });
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
 
   const handleClick = (e, href) => {
     e.preventDefault();
+    setMenuOpen(false);
     onNavigate?.(href);
   };
 
@@ -129,13 +131,57 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
             href="#contact"
             onClick={(e) => handleClick(e, '#contact')}
             data-cursor="Contact page"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0d0d] text-white text-xs font-semibold hover:bg-[#ec4899] transition-colors shadow-tactile"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0d0d] text-white text-xs font-semibold hover:bg-[#ec4899] transition-colors shadow-tactile"
           >
             <span>Hire Me</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
+
+          {/* Mobile/tablet menu toggle (hidden on md+ where full nav pill is visible) */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            className="md:hidden w-9 h-9 rounded-full bg-[#0d0d0d] text-white flex items-center justify-center shadow-tactile transition-colors hover:bg-[#ec4899]"
+          >
+            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Navigation Drawer */}
+      {menuOpen && (
+        <div className="pointer-events-auto md:hidden mt-3 mx-auto max-w-sm rounded-2xl bg-white/95 backdrop-blur-xl border border-black/10 shadow-tactile-lg p-3">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = item.href === '#contact' && activePage === 'contact';
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleClick(e, item.href)}
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#0d0d0d] text-white'
+                      : 'text-[#0d0d0d]/80 hover:bg-[#fce7f3] hover:text-[#0d0d0d]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            <a
+              href="#contact"
+              onClick={(e) => handleClick(e, '#contact')}
+              className="mt-1.5 inline-flex sm:hidden items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#ec4899] text-white text-sm font-bold shadow-sm"
+            >
+              <span>Hire Me</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

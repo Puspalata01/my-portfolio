@@ -209,12 +209,12 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
         data-scroll
         data-scroll-speed="-0.15"
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -left-16 sm:-left-12 lg:-left-6 top-1/2 w-[260px] sm:w-[390px] lg:w-[490px] z-10"
+        className="pointer-events-none select-none absolute -left-16 sm:-left-12 lg:-left-6 top-1/2 w-[160px] sm:w-[290px] lg:w-[490px] z-10"
       >
         <img
           src={lilyLeft}
           alt=""
-          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-95"
+          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-35 sm:opacity-65 lg:opacity-95"
         />
       </div>
 
@@ -224,18 +224,18 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
         data-scroll
         data-scroll-speed="-0.15"
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-16 sm:-right-12 lg:-right-6 top-1/2 w-[260px] sm:w-[390px] lg:w-[490px] z-10"
+        className="pointer-events-none select-none absolute -right-16 sm:-right-12 lg:-right-6 top-1/2 w-[160px] sm:w-[290px] lg:w-[490px] z-10"
       >
         <img
           src={lilyLeft}
           alt=""
-          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-95 -scale-x-100"
+          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-35 sm:opacity-65 lg:opacity-95 -scale-x-100"
         />
       </div>
 
       {/* Center Stage: Hanging ID Card + Stacked Typography */}
       <div className="relative z-20 flex-1 flex items-center justify-center px-4 sm:px-8">
-        <div className="relative flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-7 md:gap-5 -mt-4 sm:-mt-8">
+        <div className="relative flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-6 md:gap-5 -mt-2 sm:-mt-6 lg:-mt-8">
           {/* Left tiny stacked words: "This / is / my" */}
           <div
             ref={textLeftRef}
@@ -391,9 +391,9 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
             ref={textRightRef}
             className="order-3 select-none flex md:flex-col items-center md:items-start text-[#0d0d0d] font-display uppercase tracking-[-0.03em] leading-[0.83]"
           >
-            <span className="text-[54px] sm:text-[82px] lg:text-[116px]">PORT</span>
-            <span className="text-[54px] sm:text-[82px] lg:text-[116px]">FO</span>
-            <span className="text-[54px] sm:text-[82px] lg:text-[116px] relative">
+            <span className="text-[46px] sm:text-[74px] lg:text-[116px]">PORT</span>
+            <span className="text-[46px] sm:text-[74px] lg:text-[116px]">FO</span>
+            <span className="text-[46px] sm:text-[74px] lg:text-[116px] relative">
               LIO
               <span className="hidden md:inline-block w-3 h-3 rounded-full bg-[#ec4899] ml-1.5 mb-2 align-baseline" />
             </span>
