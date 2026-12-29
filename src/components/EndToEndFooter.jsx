@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Draggable } from 'gsap/Draggable';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Check, Copy, Github, Linkedin, Mail, Phone, Sparkles } from 'lucide-react';
+import { Check, Copy, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { GIT_LOG_LINES, PROFILE } from '../data/portfolio';
 import PhotoAvatar from './PhotoAvatar';
 import { playChime, playDrop, playGrab } from '../utils/sound';
@@ -194,14 +194,6 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
               >
                 <Mail className="w-3.5 h-3.5 text-[#ec4899]" />
                 {PROFILE.email}
-              </a>
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                data-cursor="Call me"
-                className="inline-flex items-center gap-1.5 hover:text-[#ec4899] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#2543f5]" />
-                {PROFILE.phone}
               </a>
               <a
                 href={PROFILE.linkedin}

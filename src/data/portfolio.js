@@ -6,7 +6,6 @@ export const PROFILE = {
   initials: 'PP',
   role: 'Web & AI Developer',
   heroRole: 'Web Developer · AI Builder',
-  phone: '+91 6371029997',
   email: 'puspalatapanigrahi010@gmail.com',
   location: 'Bhubaneswar, Odisha',
   country: 'India',
