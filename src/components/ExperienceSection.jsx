@@ -93,15 +93,15 @@ export default function ExperienceSection() {
               <div className="washi-tape absolute -top-3.5 right-6 w-20 h-5 bg-[#c8f04a]/85 rotate-3" />
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ec4899] mb-1.5">
                 <Briefcase className="w-3.5 h-3.5" />
-                <span>Experience Log</span>
+                <span>Work Experience</span>
               </div>
               <h2 className="font-sans text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
-                Shipping in the <span className="font-serif italic font-normal text-[#2543f5]">real world</span>
+                Hands-on <span className="font-serif italic font-normal text-[#2543f5]">experience</span>
               </h2>
             </div>
 
             <span className="font-hand text-2xl text-[#0d0d0d]/75 -rotate-2">
-              freelance + internship hands-on ↓
+              freelance work &amp; internship ↓
             </span>
           </div>
 
@@ -180,10 +180,10 @@ export default function ExperienceSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-black/50">
-                Toolbox · Interactive Pinboard
+                Skills &amp; Tools
               </span>
               <h3 className="font-sans text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0d0d0d] mt-1">
-                Technical <span className="font-serif italic font-normal text-[#ec4899]">sticky notes</span>
+                What I <span className="font-serif italic font-normal text-[#ec4899]">work with</span>
               </h3>
             </div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/10 font-mono text-[11px] font-semibold text-black/60 shadow-sm">
@@ -199,7 +199,7 @@ export default function ExperienceSection() {
             {SKILL_NOTES.map((note) => (
               <div
                 key={note.id}
-                data-cursor="DRAG_ME()"
+                data-cursor="Drag note"
                 style={{
                   backgroundColor: note.color,
                   transform: `rotate(${note.rotate})`,

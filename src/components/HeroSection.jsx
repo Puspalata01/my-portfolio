@@ -102,8 +102,8 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
         lilyRRef.current,
         { y: 0, rotation: 0 },
         {
-          y: -115,
-          rotation: 6,
+          y: -85,
+          rotation: 4,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -218,18 +218,18 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
         />
       </div>
 
-      {/* Right Side Monochrome Charcoal Lily (matched mirrored silhouette) */}
+      {/* Right Side Monochrome Charcoal Lily (exact same size & mirrored symmetry as left) */}
       <div
         ref={lilyRRef}
         data-scroll
-        data-scroll-speed="0.12"
+        data-scroll-speed="-0.15"
         aria-hidden="true"
         className="pointer-events-none select-none absolute -right-16 sm:-right-12 lg:-right-6 top-1/2 w-[260px] sm:w-[390px] lg:w-[490px] z-10"
       >
         <img
           src={lilyLeft}
           alt=""
-          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-95 -scale-x-100 rotate-[14deg]"
+          className="w-full h-auto -translate-y-1/2 mix-blend-multiply contrast-125 brightness-105 opacity-95 -scale-x-100"
         />
       </div>
 
@@ -261,7 +261,7 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
               ref={pendulumRef}
               onClick={triggerSwing}
               data-sfx="custom"
-              data-cursor="SWING_ID()"
+              data-cursor="Swing card"
               style={{ transformOrigin: 'top center' }}
               className="flex flex-col items-center cursor-pointer select-none"
             >
@@ -275,7 +275,7 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
                   }}
                 />
                 <span className="relative -rotate-90 mb-20 font-mono text-[8px] font-bold tracking-[0.28em] text-black/35 uppercase whitespace-nowrap">
-                  DEV · PASS · 2026
+                  PORTFOLIO · 2026
                 </span>
               </div>
 
@@ -351,15 +351,15 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
                       <span className="font-bold text-[#0d0d0d] truncate">{PROFILE.name}</span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2 border-b border-dashed border-black/15 pb-1">
-                      <span className="text-black/45 font-mono text-[8px] uppercase">Base:</span>
+                      <span className="text-black/45 font-mono text-[8px] uppercase">City:</span>
                       <span className="font-semibold text-[#0d0d0d] truncate">
                         Bhubaneswar, IN
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2 border-b border-dashed border-black/15 pb-1">
-                      <span className="text-black/45 font-mono text-[8px] uppercase">Track:</span>
+                      <span className="text-black/45 font-mono text-[8px] uppercase">Focus:</span>
                       <span className="font-semibold text-[#ec4899] truncate">
-                        Full-Stack &amp; AI
+                        Web &amp; AI
                       </span>
                     </div>
                     <div className="flex items-center justify-between pt-0.5">
@@ -381,7 +381,7 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
               {/* Tiny hint pill under card */}
               <div className="mt-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 border border-black/10 text-[9px] font-mono text-black/50">
                 <Sparkles className="w-2.5 h-2.5 text-[#ec4899]" />
-                tap badge to swing
+                tap card to swing
               </div>
             </div>
           </div>
@@ -404,7 +404,7 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
       {/* Bottom editorial bar matching Reference Image 2 */}
       <div className="relative z-20 max-w-6xl w-full mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
         <span className="font-mono text-[11px] tracking-wide text-black/60">
-          {PROFILE.location} · B.Tech CSE ’28
+          {PROFILE.location} · B.Tech CS ’28
         </span>
 
         <p className="text-center font-serif italic text-sm sm:text-base text-black/75 max-w-xs leading-snug">
@@ -416,7 +416,7 @@ export default function HeroSection({ photoUrl, onPhotoUpload, onNavigate }) {
 
         <button
           onClick={() => onNavigate?.('#process')}
-          data-cursor="SCROLL_DOWN()"
+          data-cursor="Scroll down"
           className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-black/70 hover:text-[#ec4899] transition-colors"
         >
           <span>Scroll</span>

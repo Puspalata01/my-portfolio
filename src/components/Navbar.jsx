@@ -5,10 +5,10 @@ import { subscribeAudioState, toggleMusic, toggleSfx } from '../utils/sound';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#hero' },
-  { label: 'Process', href: '#process' },
+  { label: 'What I Do', href: '#process' },
   { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Credentials', href: '#credentials' },
+  { label: 'Awards', href: '#credentials' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -38,7 +38,7 @@ export default function Navbar({ onNavigate }) {
         <a
           href="#hero"
           onClick={(e) => handleClick(e, '#hero')}
-          data-cursor="HOME()"
+          data-cursor="Back to top"
           className={`pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full border transition-all duration-300 ${
             scrolled
               ? 'bg-white/90 backdrop-blur-md border-black/10 shadow-tactile'
@@ -65,7 +65,7 @@ export default function Navbar({ onNavigate }) {
               key={item.href}
               href={item.href}
               onClick={(e) => handleClick(e, item.href)}
-              data-cursor={`GOTO_${item.label.toUpperCase()}()`}
+              data-cursor={`Go to ${item.label}`}
               className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#0d0d0d]/75 hover:text-[#0d0d0d] hover:bg-[#fce7f3] transition-colors"
             >
               {item.label}
@@ -79,9 +79,9 @@ export default function Navbar({ onNavigate }) {
             type="button"
             onClick={toggleMusic}
             data-sfx="custom"
-            data-cursor={audio.musicEnabled ? 'MUSIC_OFF()' : 'MUSIC_ON()'}
-            aria-label={audio.musicEnabled ? 'Pause ambient music' : 'Play ambient music'}
-            title={audio.musicEnabled ? 'Pause ambient music' : 'Play calm lo-fi ambient music'}
+            data-cursor={audio.musicEnabled ? 'Pause music' : 'Play music'}
+            aria-label={audio.musicEnabled ? 'Pause background music' : 'Play background music'}
+            title={audio.musicEnabled ? 'Pause background music' : 'Play calm background music'}
             className={`relative w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
               audio.musicEnabled
                 ? 'bg-[#fce7f3] border-[#ec4899]/50 text-[#ec4899] shadow-tactile'
@@ -100,9 +100,9 @@ export default function Navbar({ onNavigate }) {
             type="button"
             onClick={toggleSfx}
             data-sfx="custom"
-            data-cursor={audio.sfxEnabled ? 'SFX_MUTE()' : 'SFX_ON()'}
-            aria-label={audio.sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            title={audio.sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+            data-cursor={audio.sfxEnabled ? 'Mute sounds' : 'Enable sounds'}
+            aria-label={audio.sfxEnabled ? 'Mute sound effects' : 'Turn on sound effects'}
+            title={audio.sfxEnabled ? 'Mute sound effects' : 'Turn on sound effects'}
             className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
               audio.sfxEnabled
                 ? scrolled
@@ -120,7 +120,7 @@ export default function Navbar({ onNavigate }) {
 
           <a
             href={`mailto:${PROFILE.email}`}
-            data-cursor="MAIL_ME()"
+            data-cursor="Send email"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0d0d0d] text-white text-xs font-semibold hover:bg-[#ec4899] transition-colors shadow-tactile"
           >
             <span>Hire Me</span>

@@ -70,10 +70,11 @@ export default function ProjectsSection() {
             <div className="relative bg-white/95 backdrop-blur-sm border border-black/10 rounded-2xl px-6 py-5 shadow-tactile">
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ec4899] mb-2">
                 <FolderOpen className="w-3.5 h-3.5" />
-                <span>Selected Case Files</span>
+                <span>My Projects</span>
               </div>
               <h2 className="font-sans text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d] leading-[1.02]">
-                Work <span className="font-serif italic font-normal text-[#ec4899]">archived</span>{' '}
+                Projects{' '}
+                <span className="font-serif italic font-normal text-[#ec4899]">organized</span>{' '}
                 in folders
               </h2>
             </div>
@@ -87,7 +88,7 @@ export default function ProjectsSection() {
           >
             <div className="washi-tape mx-auto -mt-6 mb-2 w-14 h-4 bg-[#f472b6]/65 -rotate-2" />
             <p className="font-hand text-xl leading-snug text-[#0d0d0d]">
-              Click any folder to flip open its stacked architecture sheets →
+              Click any folder to see what I built and how it works →
             </p>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function ProjectsSection() {
             <article
               key={project.id}
               onClick={() => openCaseStudy(project)}
-              data-cursor="OPEN_FOLDER()"
+              data-cursor="Open project"
               style={{
                 transform: `rotate(${idx === 0 ? -1.4 : idx === 1 ? 1.1 : -0.9}deg)`,
               }}
@@ -131,7 +132,7 @@ export default function ProjectsSection() {
                 >
                   <div className="p-2.5 flex items-center justify-between">
                     <span className="font-mono text-[9px] text-black/35 uppercase">
-                      arch_diagram.md
+                      project_notes
                     </span>
                     <span
                       className="w-2 h-2 rounded-full"
@@ -215,7 +216,7 @@ export default function ProjectsSection() {
                   <div className="mt-4 flex items-center justify-between text-xs font-bold text-[#0d0d0d]">
                     <span className="inline-flex items-center gap-1.5 group-hover:text-[#ec4899] transition-colors">
                       <Layers className="w-3.5 h-3.5" />
-                      Open stacked file
+                      View project details
                     </span>
                     <span className="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center group-hover:bg-[#ec4899] group-hover:rotate-45 transition-all">
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -276,9 +277,9 @@ export default function ProjectsSection() {
 
                 <button
                   onClick={() => setSelectedProject(null)}
-                  data-cursor="CLOSE()"
+                  data-cursor="Close"
                   className="w-9 h-9 rounded-full bg-black/5 hover:bg-[#ec4899] hover:text-white flex items-center justify-center transition-colors shrink-0"
-                  aria-label="Close case study"
+                  aria-label="Close project details"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -287,9 +288,9 @@ export default function ProjectsSection() {
               {/* Layered File Sheet Tabs */}
               <div className="flex flex-wrap items-center gap-2 mt-5 mb-6">
                 {[
-                  { id: 'overview', label: '01_overview.md' },
-                  { id: 'architecture', label: '02_architecture.sys' },
-                  { id: 'stack', label: '03_tech_stack.json' },
+                  { id: 'overview', label: 'Overview' },
+                  { id: 'architecture', label: 'How it works' },
+                  { id: 'stack', label: 'Tools used' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -298,7 +299,7 @@ export default function ProjectsSection() {
                       setActiveTab(tab.id);
                     }}
                     data-sfx="custom"
-                    data-cursor="SWITCH_TAB()"
+                    data-cursor="Switch tab"
                     className={`px-3.5 py-1.5 rounded-lg font-mono text-xs font-semibold border transition-all ${
                       activeTab === tab.id
                         ? 'bg-[#0d0d0d] text-[#c8f04a] border-[#0d0d0d] shadow-sm -translate-y-0.5'
@@ -337,7 +338,7 @@ export default function ProjectsSection() {
                 {activeTab === 'architecture' && (
                   <div className="space-y-3">
                     <p className="font-mono text-xs font-bold uppercase tracking-wider text-black/45 mb-2">
-                      Layered System Flow
+                      How the pieces fit together
                     </p>
                     {selectedProject.architecture.map((line, i) => (
                       <div
@@ -361,7 +362,7 @@ export default function ProjectsSection() {
                 {activeTab === 'stack' && (
                   <div>
                     <p className="font-mono text-xs font-bold uppercase tracking-wider text-black/45 mb-3">
-                      Technologies &amp; Tooling
+                      Tools &amp; technologies
                     </p>
                     <div className="flex flex-wrap gap-2 mb-6">
                       {selectedProject.stack.map((tech) => (
@@ -404,11 +405,11 @@ export default function ProjectsSection() {
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor="VISIT_LIVE()"
+                      data-cursor="Open live site"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2543f5] text-white text-xs font-bold hover:bg-[#ec4899] transition-colors shadow-tactile"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      Visit Live Project
+                      Visit live site
                     </a>
                   )}
                   {selectedProject.githubUrl && (
@@ -416,7 +417,7 @@ export default function ProjectsSection() {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor="VIEW_CODE()"
+                      data-cursor="View code"
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d0d0d] text-white text-xs font-bold hover:bg-[#ec4899] transition-colors shadow-tactile"
                     >
                       <Github className="w-3.5 h-3.5" />

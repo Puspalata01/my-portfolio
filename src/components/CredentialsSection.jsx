@@ -55,15 +55,15 @@ export default function CredentialsSection() {
             <div className="washi-tape absolute -top-3.5 left-6 w-20 h-5 bg-[#f472b6]/70 -rotate-3" />
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#ec4899] mb-1.5">
               <BadgeCheck className="w-3.5 h-3.5" />
-              <span>Academic · Wins · Certificates</span>
+              <span>Education · Wins · Certificates</span>
             </div>
             <h2 className="font-sans text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0d0d0d]">
-              Proof of <span className="font-serif italic font-normal text-[#ec4899]">craft</span>
+              Learning &amp; <span className="font-serif italic font-normal text-[#ec4899]">achievements</span>
             </h2>
           </div>
 
           <p className="font-hand text-2xl text-black/70 rotate-1">
-            stamped, verified &amp; earned in the arena ✨
+            earned along the way ✨
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default function CredentialsSection() {
 
             <div className="pt-4 border-t border-dashed border-black/15">
               <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-black/45 mb-2.5">
-                Relevant Coursework
+                Key Subjects
               </div>
               <div className="flex flex-wrap gap-2">
                 {PROFILE.education.coursework.map((course) => (
@@ -129,7 +129,7 @@ export default function CredentialsSection() {
                   <Users className="w-3.5 h-3.5" />
                   Leadership
                 </span>
-                <span className="font-mono text-[10px] text-white/50">SIH · LEAD</span>
+                <span className="font-mono text-[10px] text-white/50">CLUB LEAD</span>
               </div>
 
               <h3 className="font-sans text-2xl font-extrabold tracking-tight">
@@ -190,10 +190,10 @@ export default function CredentialsSection() {
           <div className="flex items-center justify-between mb-6">
             <h3 className="font-sans text-xl sm:text-2xl font-extrabold text-[#0d0d0d] flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-[#ec4899]" />
-              <span>Verified Certifications</span>
+              <span>Certificates</span>
             </h3>
             <span className="font-mono text-[11px] uppercase tracking-widest text-black/45">
-              Click to inspect certificate slip
+              Click any card to view details
             </span>
           </div>
 
@@ -203,7 +203,7 @@ export default function CredentialsSection() {
                 key={cert.id}
                 type="button"
                 onClick={() => setActiveCert(cert)}
-                data-cursor="INSPECT_CERT()"
+                data-cursor="View certificate"
                 style={{
                   backgroundColor: cert.bg,
                   transform: `rotate(${i === 0 ? -0.9 : i === 1 ? 0.8 : -0.5}deg)`,
@@ -253,9 +253,9 @@ export default function CredentialsSection() {
             <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-[#f472b6]/80 -rotate-1" />
             <button
               onClick={() => setActiveCert(null)}
-              data-cursor="CLOSE()"
+              data-cursor="Close"
               className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-[#ec4899] hover:text-white flex items-center justify-center transition-colors"
-              aria-label="Close certificate preview"
+              aria-label="Close certificate details"
             >
               <X className="w-4 h-4" />
             </button>
@@ -266,7 +266,7 @@ export default function CredentialsSection() {
                 style={{ backgroundColor: activeCert.accent }}
               >
                 <BadgeCheck className="w-3.5 h-3.5" />
-                Verified Credential
+                Certificate Details
               </span>
 
               <h3 className="font-serif italic text-3xl text-[#0d0d0d] leading-tight mb-2">
@@ -281,7 +281,7 @@ export default function CredentialsSection() {
               </p>
 
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#fff37a] border border-black/10 font-mono text-[10px] font-bold text-[#0d0d0d]">
-                <span>REF: {activeCert.serial}</span>
+                <span>ID: {activeCert.serial}</span>
               </div>
             </div>
           </div>

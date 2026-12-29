@@ -308,7 +308,7 @@ export default function PixelScanlineSection() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#ec4899]" />
           <span className="font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-black/60">
-            Engineering Capabilities
+            What I Do
           </span>
         </div>
         <div className="font-mono text-[10px] sm:text-xs font-semibold tracking-widest text-black/50 uppercase">
@@ -366,7 +366,7 @@ export default function PixelScanlineSection() {
               ref={canvasRef}
               className="w-[84%] h-[84%]"
               style={{ imageRendering: 'pixelated' }}
-              data-cursor="SCROLL_SCAN()"
+              data-cursor="Scroll to explore"
             />
           </div>
         </div>
@@ -382,7 +382,7 @@ export default function PixelScanlineSection() {
                 className="w-2.5 h-2.5 rounded-sm"
                 style={{ backgroundColor: current.accent }}
               />
-              <span>SCROLL TO SCAN NEXT MODULE</span>
+              <span>Scroll to see the next one</span>
             </div>
           </div>
         </div>
@@ -390,9 +390,9 @@ export default function PixelScanlineSection() {
 
       {/* Bottom divider line + subtle chapter rail */}
       <div className="w-full border-t border-black/10 px-6 sm:px-10 py-3 flex items-center justify-between bg-white/90 font-mono text-[10px] uppercase tracking-widest text-black/45">
-        <span>Scroll-scrubbed raster scanline</span>
-        <span className="hidden sm:inline">B.Tech CSE · Driems University · CGPA 8.9</span>
-        <span>KEEP SCROLLING ↓</span>
+        <span>Scroll-controlled animation</span>
+        <span className="hidden sm:inline">B.Tech CS · Driems University · CGPA 8.9</span>
+        <span>Keep scrolling ↓</span>
       </div>
     </section>
   );

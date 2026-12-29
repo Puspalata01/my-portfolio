@@ -82,18 +82,19 @@ export default function CustomCursor() {
 
         if (customTarget) {
           const text = customTarget.getAttribute('data-cursor') || '';
+          const lower = text.toLowerCase();
           setLabel(text);
           setIsHoverInteractive(true);
-          if (text.includes('DRAG')) setGlyph('{ }');
-          else if (text.includes('OPEN') || text.includes('VIEW') || text.includes('INSPECT'))
+          if (lower.includes('drag')) setGlyph('{ }');
+          else if (lower.includes('open') || lower.includes('view'))
             setGlyph('[+]');
-          else if (text.includes('COPY') || text.includes('MAIL') || text.includes('CALL'))
+          else if (lower.includes('copy') || lower.includes('email') || lower.includes('call'))
             setGlyph('@()');
-          else if (text.includes('SWING')) setGlyph('~*~');
-          else if (text.includes('SCROLL')) setGlyph('↓()');
+          else if (lower.includes('swing')) setGlyph('~*~');
+          else if (lower.includes('scroll')) setGlyph('↓()');
           else setGlyph('</>');
         } else if (interactiveTarget) {
-          setLabel('click()');
+          setLabel('Click');
           setIsHoverInteractive(true);
           setGlyph('( )');
         } else {
@@ -173,8 +174,8 @@ export default function CustomCursor() {
         aria-hidden="true"
       >
         {label ? (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0d0d0d] text-[#c8f04a] font-mono text-[10px] font-semibold tracking-wider uppercase shadow-lg whitespace-nowrap border border-white/15">
-            <span className="text-[#f472b6]">const</span> {label}
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0d0d0d] text-[#c8f04a] font-mono text-[10px] font-semibold tracking-wider shadow-lg whitespace-nowrap border border-white/15">
+            {label}
           </span>
         ) : (
           <span className="inline-block px-1.5 py-0.5 rounded bg-[#0d0d0d]/85 text-[#f472b6] text-[9px] font-mono font-semibold shadow-sm whitespace-nowrap">

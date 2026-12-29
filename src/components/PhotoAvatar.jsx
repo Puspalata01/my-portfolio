@@ -136,8 +136,8 @@ export default function PhotoAvatar({
 
       {showUploadHint && onUpload && (
         <label
-          data-cursor="UPLOAD_PHOTO()"
-          title="Click to preview your own portrait photo"
+          data-cursor="Change photo"
+          title="Click to try a different photo"
           className="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer hover:bg-[#ec4899]"
         >
           <Camera className="w-3.5 h-3.5" />

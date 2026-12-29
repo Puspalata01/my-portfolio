@@ -105,27 +105,27 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
               PP
             </span>
             <span className="font-mono text-xs font-bold text-black/60">
-              {PROFILE.shortName}.workspace
+              {PROFILE.shortName}’s Portfolio
             </span>
           </div>
           <div className="flex items-center gap-5 text-xs font-semibold text-black/75">
             <button
               onClick={() => onNavigate?.('#projects')}
-              data-cursor="GOTO_WORK()"
+              data-cursor="View work"
               className="hover:text-[#ec4899] transition-colors"
             >
               Work
             </button>
             <button
               onClick={() => onNavigate?.('#experience')}
-              data-cursor="GOTO_TOOLBOX()"
+              data-cursor="View skills"
               className="hover:text-[#ec4899] transition-colors"
             >
-              Toolbox
+              Skills
             </button>
             <a
               href={`mailto:${PROFILE.email}`}
-              data-cursor="MAIL_ME()"
+              data-cursor="Send email"
               className="hover:text-[#ec4899] transition-colors"
             >
               Contact
@@ -138,7 +138,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
           {/* LEFT COLUMN: "I build software, end to end." */}
           <div className="lg:col-span-5 relative z-20">
             <p className="font-sans text-xs sm:text-sm font-medium text-black/55 mb-3">
-              {PROFILE.name}, Software Developer, {PROFILE.country}
+              {PROFILE.name} · Web &amp; AI Developer · {PROFILE.country}
             </p>
 
             <h2 className="font-sans text-[44px] sm:text-[62px] lg:text-[66px] font-extrabold tracking-[-0.04em] leading-[0.94] text-[#0d0d0d]">
@@ -149,14 +149,14 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             </h2>
 
             <p className="mt-5 text-sm sm:text-base text-black/65 leading-relaxed max-w-md">
-              Full-stack web apps, clean APIs, and privacy-first AI — built to feel fast, thoughtful, and ready for real users.
+              I build websites, reliable back-end systems, and privacy-safe AI tools that are fast, clean, and easy to use.
             </p>
 
             {/* Exact Cobalt + Lime Pill CTA Buttons from Reference Image 1 */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => onNavigate?.('#projects')}
-                data-cursor="SEE_WORK()"
+                data-cursor="See work"
                 className="relative group px-6 py-3 rounded-full bg-[#2543f5] text-white text-sm font-bold shadow-[0_10px_24px_-8px_rgba(37,67,245,0.65)] hover:-translate-y-0.5 hover:bg-[#1e35d1] transition-all"
               >
                 See my work
@@ -168,7 +168,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
               <button
                 onClick={handleCopyEmail}
                 data-sfx="custom"
-                data-cursor="COPY_EMAIL()"
+                data-cursor="Copy email"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#c8f04a] text-[#0d0d0d] text-sm font-bold border border-black/10 shadow-[0_10px_24px_-8px_rgba(163,230,53,0.7)] hover:-translate-y-0.5 hover:bg-[#b8e635] transition-all"
               >
                 {copied ? (
@@ -189,7 +189,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
             <div className="mt-8 pt-6 border-t border-dashed border-black/15 flex flex-wrap gap-x-5 gap-y-2.5 text-xs font-semibold text-black/75">
               <a
                 href={`mailto:${PROFILE.email}`}
-                data-cursor="MAIL_ME()"
+                data-cursor="Send email"
                 className="inline-flex items-center gap-1.5 hover:text-[#ec4899] transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#ec4899]" />
@@ -197,7 +197,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
               </a>
               <a
                 href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                data-cursor="CALL_ME()"
+                data-cursor="Call me"
                 className="inline-flex items-center gap-1.5 hover:text-[#ec4899] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-[#2543f5]" />
@@ -207,7 +207,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="LINKEDIN()"
+                data-cursor="LinkedIn"
                 className="inline-flex items-center gap-1.5 hover:text-[#ec4899] transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 text-[#2543f5]" />
@@ -217,7 +217,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="GITHUB()"
+                data-cursor="GitHub"
                 className="inline-flex items-center gap-1.5 hover:text-[#ec4899] transition-colors"
               >
                 <Github className="w-3.5 h-3.5 text-[#0d0d0d]" />
@@ -227,7 +227,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
             {/* Handwritten note bottom left matching Reference Image 1 */}
             <p className="mt-7 font-hand text-xl text-[#2543f5] -rotate-2 inline-block">
-              things I made, just above ↑
+              check out my work above ↑
             </p>
           </div>
 
@@ -238,7 +238,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
           >
             {/* 1. macOS mini hello.js window */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable absolute top-0 left-[12%] sm:left-[22%] w-[210px] sm:w-[235px] bg-white rounded-xl border border-black/15 shadow-tactile cursor-grab active:cursor-grabbing -rotate-1 z-10 overflow-hidden"
             >
               <div className="flex items-center justify-between px-3 py-1.5 bg-[#f7f7f7] border-b border-black/10">
@@ -251,55 +251,55 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
               </div>
               <div className="p-3 font-mono text-[11px] leading-relaxed">
                 <div className="text-[#2543f5]">console.log(&quot;Hello!&quot;)</div>
-                <div className="text-black/45 mt-0.5">// Ready to build :)</div>
+                <div className="text-black/45 mt-0.5">// Let&apos;s build something good :)</div>
               </div>
             </div>
 
-            {/* 2. Pink Retro Terminal Card (git log --oneline) */}
+            {/* 2. Pink Retro Terminal Card (recent highlights) */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable absolute top-[82px] left-0 sm:left-[4%] w-[235px] sm:w-[265px] bg-[#ffd1ea] rounded-xl border border-[#ec4899]/45 shadow-tactile cursor-grab active:cursor-grabbing rotate-[-2deg] z-20 overflow-hidden"
             >
               <div className="flex items-center justify-between px-3 py-1.5 bg-[#fbcfe8] border-b border-[#ec4899]/25">
                 <span className="font-mono text-[10px] font-bold text-[#9d174d]">
-                  ~/puspalata
+                  recent highlights
                 </span>
-                <span className="font-mono text-[10px] text-[#9d174d]/70">bash</span>
+                <span className="font-mono text-[10px] text-[#9d174d]/70">log</span>
               </div>
               <div className="p-3 font-mono text-[10px] leading-[1.6] text-[#831843]">
-                <div className="font-bold text-[#be185d] mb-1">$ git log --oneline</div>
+                <div className="font-bold text-[#be185d] mb-1">Latest updates</div>
                 {GIT_LOG_LINES.map((line) => (
                   <div key={line.hash} className="truncate">
-                    <span className="text-[#ec4899] font-semibold">{line.hash}</span>{' '}
+                    <span className="text-[#ec4899] font-semibold">•</span>{' '}
                     <span>{line.msg}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* 3. Mini Sprint Board Card with pink tape */}
+            {/* 3. Mini Task Board Card with pink tape */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable hidden sm:block absolute top-[18px] right-[4%] w-[210px] bg-white rounded-xl border border-black/15 shadow-tactile cursor-grab active:cursor-grabbing rotate-[3.5deg] z-10 p-3"
             >
               <div className="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-14 h-4 bg-[#f472b6]/80 -rotate-2" />
               <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-black/10">
                 <span className="font-sans text-[11px] font-extrabold text-[#0d0d0d]">
-                  Sprint board
+                  Task board
                 </span>
-                <span className="font-mono text-[9px] text-black/45">3 tasks</span>
+                <span className="font-mono text-[9px] text-black/45">3 items</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
                 <div className="space-y-1">
                   <div className="font-mono font-bold text-black/50">To do</div>
                   <div className="p-1.5 rounded bg-[#fff37a] border border-black/10 leading-tight font-medium">
-                    Next build
+                    Next idea
                   </div>
                 </div>
                 <div className="space-y-1">
                   <div className="font-mono font-bold text-black/50">Doing</div>
                   <div className="p-1.5 rounded bg-[#e0f2fe] border border-black/10 leading-tight font-medium">
-                    DSA + AI
+                    Coding &amp; AI
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -316,7 +316,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
             {/* 4. Cutout Sticker Portrait Badge with Lime Tape + "that's me!" */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable absolute top-[155px] right-[12%] sm:right-[19%] w-[155px] sm:w-[178px] cursor-grab active:cursor-grabbing rotate-[-3deg] z-30"
             >
               <div className="washi-tape mx-auto -mb-2.5 w-14 h-5 bg-[#c8f04a]/90 rotate-[-4deg] relative z-20" />
@@ -336,7 +336,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
             {/* 5. Yellow Sticky Note: "open to new projects!" */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable absolute bottom-[52px] right-0 w-[142px] sm:w-[155px] bg-[#fff37a] border border-black/10 rounded-sm p-4 shadow-sticky cursor-grab active:cursor-grabbing rotate-[3deg] z-20"
             >
               <p className="font-mono text-xs font-extrabold text-[#0d0d0d] leading-snug">
@@ -353,18 +353,18 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
             {/* 6. Mini Retro Monitor Widget with pink sticker */}
             <div
-              data-cursor="DRAG_ME()"
+              data-cursor="Drag me"
               className="desk-draggable absolute bottom-[22px] left-[2%] sm:left-[12%] w-[180px] sm:w-[205px] cursor-grab active:cursor-grabbing z-20"
             >
               <div className="bg-[#f4f4f5] rounded-2xl p-2.5 border-2 border-[#0d0d0d] shadow-tactile-lg">
                 <div className="bg-white rounded-lg border border-black/15 p-3">
                   <div className="flex items-center justify-between text-[9px] font-mono text-black/45 mb-2">
-                    <span>status.app</span>
+                    <span>status</span>
                     <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
                   </div>
                   <div className="space-y-1.5">
                     <div className="px-2 py-1 rounded bg-[#dcfce7] text-[9px] font-mono font-bold text-[#166534]">
-                      ● Available for hire
+                      ● Open to work
                     </div>
                     <div className="px-2 py-1 rounded bg-[#fce7f3] text-[9px] font-mono font-semibold text-[#9d174d]">
                       ♥ React · Node · AI
@@ -382,7 +382,7 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
 
             {/* Handwritten note bottom right matching Reference Image 1 */}
             <span className="absolute bottom-0 right-[8%] font-hand text-xl text-[#2543f5] -rotate-2 select-none">
-              go on, move my stuff around!
+              go on, drag things around!
             </span>
           </div>
         </div>
@@ -390,12 +390,12 @@ export default function EndToEndFooter({ photoUrl, onPhotoUpload, onNavigate }) 
         {/* Bottom signature bar */}
         <div className="mt-14 pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-mono text-[11px] text-black/55 text-center sm:text-left">
-            © 2026 {PROFILE.name} · Built with React, GSAP, Lenis &amp; Locomotive Scroll
+            © 2026 {PROFILE.name} · Thanks for visiting
           </p>
 
           <button
             onClick={() => onNavigate?.('#hero')}
-            data-cursor="BACK_TO_TOP()"
+            data-cursor="Back to top"
             className="font-mono text-[11px] font-bold uppercase tracking-wider text-black/65 hover:text-[#ec4899] transition-colors"
           >
             Back to top ↑
